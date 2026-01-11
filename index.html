@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wi-Fi Command Center - Network Management Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Animated Background -->
+        <div class="background-gradient"></div>
+        <div class="network-particles"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-section">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <span class="logo-text">Wi-Fi Command</span>
+                </div>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="#dashboard" class="nav-item active" data-section="dashboard">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor">
+                        <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#devices" class="nav-item" data-section="devices">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="1"/><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16z"/>
+                    </svg>
+                    <span>Connected Devices</span>
+                </a>
+                <a href="#access-points" class="nav-item" data-section="access-points">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor">
+                        <path d="M12 2c6.075 0 11 3.134 11 7v6c0 3.866-4.925 7-11 7S1 18.866 1 15V9c0-3.866 4.925-7 11-7z"/><path d="M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"/>
+                    </svg>
+                    <span>Access Points</span>
+                </a>
+                <a href="#health" class="nav-item" data-section="health">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                    <span>Network Health</span>
+                </a>
+                <a href="#bandwidth" class="nav-item" data-section="bandwidth">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor">
+                        <polyline points="23 6 13.5 15.5 8.5 10.5 1 17"/><polyline points="17 6 23 6 23 12"/>
+                    </svg>
+                    <span>Bandwidth Usage</span>
+                </a>
+                <a href="#alerts" class="nav-item" data-section="alerts">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3.05h16.94a2 2 0 0 0 1.71-3.05L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                    <span>Alerts & Logs</span>
+                </a>
+                <a href="#settings" class="nav-item" data-section="settings">
+                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor">
+                        <circle cx="12" cy="12" r="3"/><path d="M12 1v6m0 6v6M4.22 4.22l4.24 4.24m3.08 3.08l4.24 4.24M1 12h6m6 0h6m-1.78 7.78l-4.24-4.24m-3.08-3.08l-4.24-4.24"/>
+                    </svg>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="pulse"></span>
+                    <span class="status-text">System Online</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-title">
+                    <h1>Network Command Center</h1>
+                    <p class="subtitle">Real-time Wi-Fi Monitoring & Management</p>
+                </div>
+                <div class="header-controls">
+                    <div class="search-box">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor">
+                            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
+                        </svg>
+                        <input type="text" placeholder="Search networks, devices...">
+                    </div>
+                    <div class="user-profile">
+                        <div class="avatar">AM</div>
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="content-section active">
+                <!-- KPI Cards Row -->
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon status-excellent">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M2 17l5.74-7.23a2 2 0 0 1 2.97 0L9 10m4 0l5.74-7.23a2 2 0 0 1 2.97 0L22 16V5a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Signal Strength</h3>
+                            <div class="kpi-value">-42 dBm</div>
+                            <span class="kpi-label">Excellent</span>
+                        </div>
+                        <div class="kpi-chart-mini">
+                            <canvas id="signalChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon status-good">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Connected Devices</h3>
+                            <div class="kpi-value">48</div>
+                            <span class="kpi-label">+3 Today</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon status-excellent">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Network Uptime</h3>
+                            <div class="kpi-value">99.98%</div>
+                            <span class="kpi-label">47d 12h</span>
+                        </div>
+                    </div>
+
+                    <div class="kpi-card">
+                        <div class="kpi-icon status-warning">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                <path d="M2 7h20M8 12h8m0 0l-3-3m3 3l-3 3M8 18h8"/>
+                            </svg>
+                        </div>
+                        <div class="kpi-content">
+                            <h3>Avg. Latency</h3>
+                            <div class="kpi-value">22ms</div>
+                            <span class="kpi-label">Optimal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Bandwidth Usage Chart -->
+                    <div class="card large">
+                        <div class="card-header">
+                            <h2>Bandwidth Usage</h2>
+                            <div class="card-controls">
+                                <button class="time-filter active" data-range="24h">24h</button>
+                                <button class="time-filter" data-range="7d">7d</button>
+                                <button class="time-filter" data-range="30d">30d</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="bandwidthChart"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- Signal Strength Gauges -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Signal Meters</h2>
+                        </div>
+                        <div class="card-body signal-meters">
+                            <div class="signal-meter">
+                                <div class="gauge" style="--value: 95; --color: #00f7ff;">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+                                        <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gradient1)" stroke-width="3" stroke-dasharray="282.6" stroke-dashoffset="14.13" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                                        <defs>
+                                            <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#00f7ff;stop-opacity:1" />
+                                                <stop offset="100%" style="stop-color:#0099ff;stop-opacity:1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <text x="50" y="55" text-anchor="middle" font-size="18" fill="currentColor" font-weight="bold">95%</text>
+                                    </svg>
+                                </div>
+                                <p class="gauge-label">2.4 GHz</p>
+                            </div>
+                            <div class="signal-meter">
+                                <div class="gauge" style="--value: 87; --color: #00ff88;">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+                                        <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gradient2)" stroke-width="3" stroke-dasharray="282.6" stroke-dashoffset="36.74" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                                        <defs>
+                                            <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#00ff88;stop-opacity:1" />
+                                                <stop offset="100%" style="stop-color:#00ffbb;stop-opacity:1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <text x="50" y="55" text-anchor="middle" font-size="18" fill="currentColor" font-weight="bold">87%</text>
+                                    </svg>
+                                </div>
+                                <p class="gauge-label">5 GHz</p>
+                            </div>
+                            <div class="signal-meter">
+                                <div class="gauge" style="--value: 92; --color: #a78bfa;">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+                                        <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gradient3)" stroke-width="3" stroke-dasharray="282.6" stroke-dashoffset="25.23" stroke-linecap="round" transform="rotate(-90 50 50)"/>
+                                        <defs>
+                                            <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" style="stop-color:#a78bfa;stop-opacity:1" />
+                                                <stop offset="100%" style="stop-color:#c084fc;stop-opacity:1" />
+                                            </linearGradient>
+                                        </defs>
+                                        <text x="50" y="55" text-anchor="middle" font-size="18" fill="currentColor" font-weight="bold">92%</text>
+                                    </svg>
+                                </div>
+                                <p class="gauge-label">6 GHz</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Connected Devices -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Active Devices</h2>
+                            <span class="badge">Real-time</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="device-list">
+                                <div class="device-item">
+                                    <div class="device-avatar"><span>🖥️</span></div>
+                                    <div class="device-info">
+                                        <p class="device-name">Admin-Desktop</p>
+                                        <p class="device-ip">192.168.1.105 · 50 Mbps</p>
+                                    </div>
+                                    <div class="device-signal">
+                                        <div class="signal-bars" style="--bars: 4;"></div>
+                                    </div>
+                                </div>
+                                <div class="device-item">
+                                    <div class="device-avatar"><span>📱</span></div>
+                                    <div class="device-info">
+                                        <p class="device-name">iPhone 15 Pro</p>
+                                        <p class="device-ip">192.168.1.108 · 35 Mbps</p>
+                                    </div>
+                                    <div class="device-signal">
+                                        <div class="signal-bars" style="--bars: 5;"></div>
+                                    </div>
+                                </div>
+                                <div class="device-item">
+                                    <div class="device-avatar"><span>💻</span></div>
+                                    <div class="device-info">
+                                        <p class="device-name">MacBook Air</p>
+                                        <p class="device-ip">192.168.1.112 · 45 Mbps</p>
+                                    </div>
+                                    <div class="device-signal">
+                                        <div class="signal-bars" style="--bars: 4;"></div>
+                                    </div>
+                                </div>
+                                <div class="device-item">
+                                    <div class="device-avatar"><span>📺</span></div>
+                                    <div class="device-info">
+                                        <p class="device-name">Smart TV</p>
+                                        <p class="device-ip">192.168.1.115 · 15 Mbps</p>
+                                    </div>
+                                    <div class="device-signal">
+                                        <div class="signal-bars" style="--bars: 3;"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <a href="#devices" class="card-link">View All 48 Devices →</a>
+                        </div>
+                    </div>
+
+                    <!-- Network Status -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Network Status</h2>
+                        </div>
+                        <div class="card-body">
+                            <div class="status-grid">
+                                <div class="status-item">
+                                    <span class="status-label">Primary Router</span>
+                                    <div class="status-badge success">🟢 Active</div>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Secondary Router</span>
+                                    <div class="status-badge success">🟢 Standby</div>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Firewall</span>
+                                    <div class="status-badge success">🟢 Protected</div>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">DNS Service</span>
+                                    <div class="status-badge success">🟢 Running</div>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">DHCP Server</span>
+                                    <div class="status-badge success">🟢 Active</div>
+                                </div>
+                                <div class="status-item">
+                                    <span class="status-label">Network Traffic</span>
+                                    <div class="status-badge warning">🟡 Heavy</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Alerts -->
+                <div class="card full-width">
+                    <div class="card-header">
+                        <h2>Recent Activity & Alerts</h2>
+                        <span class="badge alert">4 Active</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert-list">
+                            <div class="alert-item critical">
+                                <div class="alert-icon">⚠️</div>
+                                <div class="alert-content">
+                                    <p class="alert-title">High Bandwidth Usage Detected</p>
+                                    <p class="alert-message">Network usage exceeded 80% threshold on 5 GHz band</p>
+                                    <span class="alert-time">2 minutes ago</span>
+                                </div>
+                                <button class="alert-action">Dismiss</button>
+                            </div>
+                            <div class="alert-item warning">
+                                <div class="alert-icon">ℹ️</div>
+                                <div class="alert-content">
+                                    <p class="alert-title">Device Connection Attempt Failed</p>
+                                    <p class="alert-message">Device "Guest-Printer" failed to connect (3 attempts)</p>
+                                    <span class="alert-time">15 minutes ago</span>
+                                </div>
+                                <button class="alert-action">Investigate</button>
+                            </div>
+                            <div class="alert-item info">
+                                <div class="alert-icon">✓</div>
+                                <div class="alert-content">
+                                    <p class="alert-title">Router Firmware Updated</p>
+                                    <p class="alert-message">Primary router successfully updated to v3.2.1</p>
+                                    <span class="alert-time">1 hour ago</span>
+                                </div>
+                                <button class="alert-action">View Details</button>
+                            </div>
+                            <div class="alert-item info">
+                                <div class="alert-icon">ℹ️</div>
+                                <div class="alert-content">
+                                    <p class="alert-title">New Device Connected</p>
+                                    <p class="alert-message">"iPad Pro" connected to network from unknown location</p>
+                                    <span class="alert-time">3 hours ago</span>
+                                </div>
+                                <button class="alert-action">Review</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Devices Section -->
+            <section id="devices" class="content-section">
+                <div class="section-header">
+                    <h1>Connected Devices</h1>
+                    <p>Monitor and manage all devices connected to your network</p>
+                </div>
+                <div class="card full-width">
+                    <div class="card-header">
+                        <div class="filter-group">
+                            <select class="filter-select">
+                                <option>All Device Types</option>
+                                <option>Computers</option>
+                                <option>Mobile Devices</option>
+                                <option>Smart Devices</option>
+                                <option>Guests</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Bands</option>
+                                <option>2.4 GHz</option>
+                                <option>5 GHz</option>
+                                <option>6 GHz</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="devices-table">
+                            <div class="table-header">
+                                <div class="col-icon"></div>
+                                <div class="col-name">Device Name</div>
+                                <div class="col-ip">IP Address</div>
+                                <div class="col-band">Band</div>
+                                <div class="col-signal">Signal</div>
+                                <div class="col-speed">Speed</div>
+                                <div class="col-uptime">Uptime</div>
+                                <div class="col-action"></div>
+                            </div>
+                            <div class="table-body" id="devicesTableBody">
+                                <!-- Populated by JavaScript -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Access Points Section -->
+            <section id="access-points" class="content-section">
+                <div class="section-header">
+                    <h1>Access Points</h1>
+                    <p>View and manage all Wi-Fi access points</p>
+                </div>
+                <div class="ap-grid">
+                    <div class="card ap-card">
+                        <div class="ap-header">
+                            <div class="ap-icon">📡</div>
+                            <div class="ap-status success">Active</div>
+                        </div>
+                        <h3>Main Router</h3>
+                        <p class="ap-model">TP-Link AXE200 Pro</p>
+                        <div class="ap-stats">
+                            <div class="ap-stat">
+                                <span class="stat-label">Model</span>
+                                <span class="stat-value">Archer AXE300</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">MAC Address</span>
+                                <span class="stat-value">00:1A:2B:3C:4D:5E</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">Firmware</span>
+                                <span class="stat-value">v3.2.1</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">Clients</span>
+                                <span class="stat-value">32</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">Channel</span>
+                                <span class="stat-value">6 (2.4GHz), 48 (5GHz)</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">Uptime</span>
+                                <span class="stat-value">47 days 12 hours</span>
+                            </div>
+                        </div>
+                        <div class="ap-actions">
+                            <button class="btn-secondary">Configure</button>
+                            <button class="btn-secondary">Restart</button>
+                        </div>
+                    </div>
+
+                    <div class="card ap-card">
+                        <div class="ap-header">
+                            <div class="ap-icon">📡</div>
+                            <div class="ap-status standby">Standby</div>
+                        </div>
+                        <h3>Secondary Router</h3>
+                        <p class="ap-model">TP-Link AXE200</p>
+                        <div class="ap-stats">
+                            <div class="ap-stat">
+                                <span class="stat-label">Model</span>
+                                <span class="stat-value">Archer AXE200</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">MAC Address</span>
+                                <span class="stat-value">00:1A:2B:3C:4D:5F</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">Firmware</span>
+                                <span class="stat-value">v3.2.1</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">Clients</span>
+                                <span class="stat-value">16</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">Channel</span>
+                                <span class="stat-value">11 (2.4GHz), 149 (5GHz)</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">Uptime</span>
+                                <span class="stat-value">32 days 8 hours</span>
+                            </div>
+                        </div>
+                        <div class="ap-actions">
+                            <button class="btn-secondary">Configure</button>
+                            <button class="btn-secondary">Activate</button>
+                        </div>
+                    </div>
+
+                    <div class="card ap-card">
+                        <div class="ap-header">
+                            <div class="ap-icon">📡</div>
+                            <div class="ap-status">Offline</div>
+                        </div>
+                        <h3>Mesh Node - Office</h3>
+                        <p class="ap-model">TP-Link M70-3W</p>
+                        <div class="ap-stats">
+                            <div class="ap-stat">
+                                <span class="stat-label">Model</span>
+                                <span class="stat-value">Deco M70-3W</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">MAC Address</span>
+                                <span class="stat-label">00:1A:2B:3C:4D:60</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">Firmware</span>
+                                <span class="stat-value">v1.6.2</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">Clients</span>
+                                <span class="stat-value">0</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">Last Seen</span>
+                                <span class="stat-value">2 hours ago</span>
+                            </div>
+                            <div class="ap-stat">
+                                <span class="stat-label">Signal</span>
+                                <span class="stat-value">--</span>
+                            </div>
+                        </div>
+                        <div class="ap-actions">
+                            <button class="btn-secondary">Restart</button>
+                            <button class="btn-secondary">Troubleshoot</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Health Section -->
+            <section id="health" class="content-section">
+                <div class="section-header">
+                    <h1>Network Health</h1>
+                    <p>Comprehensive network performance monitoring</p>
+                </div>
+                <div class="health-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Ping Response Times</h2>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="pingChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Packet Loss</h2>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="packetLossChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Channel Utilization</h2>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="channelChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>CPU & Memory Usage</h2>
+                        </div>
+                        <div class="card-body">
+                            <canvas id="resourceChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bandwidth Section -->
+            <section id="bandwidth" class="content-section">
+                <div class="section-header">
+                    <h1>Bandwidth Usage</h1>
+                    <p>Detailed bandwidth consumption analytics</p>
+                </div>
+                <div class="card full-width">
+                    <div class="card-header">
+                        <h2>Real-time Bandwidth Monitor</h2>
+                    </div>
+                    <div class="card-body">
+                        <canvas id="detailedBandwidthChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Alerts Section -->
+            <section id="alerts" class="content-section">
+                <div class="section-header">
+                    <h1>Alerts & System Logs</h1>
+                    <p>Network events and system activity history</p>
+                </div>
+                <div class="card full-width">
+                    <div class="card-header">
+                        <div class="filter-group">
+                            <select class="filter-select">
+                                <option>All Events</option>
+                                <option>Critical</option>
+                                <option>Warnings</option>
+                                <option>Info</option>
+                            </select>
+                            <input type="date" class="filter-select">
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="logs-list" id="logsList">
+                            <!-- Populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <div class="section-header">
+                    <h1>Settings & Configuration</h1>
+                    <p>Manage dashboard preferences and system settings</p>
+                </div>
+                <div class="settings-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Display Settings</h2>
+                        </div>
+                        <div class="card-body settings-form">
+                            <div class="form-group">
+                                <label>Theme</label>
+                                <div class="radio-group">
+                                    <label><input type="radio" name="theme" checked> Dark (Default)</label>
+                                    <label><input type="radio" name="theme"> Light</label>
+                                    <label><input type="radio" name="theme"> Auto</label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Refresh Rate</label>
+                                <select>
+                                    <option>1 second</option>
+                                    <option selected>5 seconds</option>
+                                    <option>10 seconds</option>
+                                    <option>30 seconds</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" checked>
+                                    Enable Notifications
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Network Settings</h2>
+                        </div>
+                        <div class="card-body settings-form">
+                            <div class="form-group">
+                                <label>Gateway IP</label>
+                                <input type="text" value="192.168.1.1" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>DHCP Range</label>
+                                <input type="text" value="192.168.1.100 - 192.168.1.200" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>DNS Servers</label>
+                                <input type="text" value="8.8.8.8, 8.8.4.4">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>Alert Thresholds</h2>
+                        </div>
+                        <div class="card-body settings-form">
+                            <div class="form-group">
+                                <label>Bandwidth Warning (%)</label>
+                                <input type="number" value="75" min="0" max="100">
+                            </div>
+                            <div class="form-group">
+                                <label>Latency Alert (ms)</label>
+                                <input type="number" value="50" min="0">
+                            </div>
+                            <div class="form-group">
+                                <label>Packet Loss Warning (%)</label>
+                                <input type="number" value="2" min="0" max="100">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h2>System Information</h2>
+                        </div>
+                        <div class="card-body settings-form">
+                            <div class="form-group">
+                                <label>Dashboard Version</label>
+                                <input type="text" value="2.1.0" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Last Updated</label>
+                                <input type="text" value="Jan 11, 2026 14:32 UTC" readonly>
+                            </div>
+                            <button class="btn-primary">Check for Updates</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
